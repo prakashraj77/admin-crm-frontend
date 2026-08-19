@@ -11,6 +11,7 @@ async function request(path, { method = 'GET', body, token } = {}) {
   })
 
   let data = null
+
   try {
     data = await res.json()
   } catch {
@@ -18,7 +19,10 @@ async function request(path, { method = 'GET', body, token } = {}) {
   }
 
   if (!res.ok) {
-    const error = new Error((data && data.message) || `Request failed (${res.status})`)
+    const error = new Error(
+      (data && data.message) || `Request failed (${res.status})`
+    )
+
     error.status = res.status
     error.data = data
     throw error
@@ -28,15 +32,56 @@ async function request(path, { method = 'GET', body, token } = {}) {
 }
 
 export const api = {
-  login: (email, password) => request('/auth/login', { method: 'POST', body: { email, password } }),
-  me: (token) => request('/auth/me', { token }),
-  listDoctors: (token, status = 'all') => request(`/doctors?status=${status}`, { token }),
-  approveDoctor: (token, id) => request(`/doctors/${id}/approve`, { method: 'POST', token }),
-  rejectDoctor: (token, id, reason) => request(`/doctors/${id}/reject`, { method: 'POST', token, body: { reason } }),
-  listNotifications: (token) => request('/notifications', { token }),
-  markNotificationRead: (token, id) => request(`/notifications/${id}/read`, { method: 'POST', token }),
-  markAllNotificationsRead: (token) => request('/notifications/read-all', { method: 'POST', token }),
-  database: (token) => request('/database', { token }),
+  login: (email, password) =>
+    request('/auth/login', {
+      method: 'POST',
+      body: { email, password },
+    }),
+
+  me: (token) =>
+    request('/auth/me', {
+      token,
+    }),
+
+  listDoctors: (token, status = 'all') =>
+    request(`/doctors?status=${status}`, {
+      token,
+    }),
+
+  approveDoctor: (token, id) =>
+    request(`/doctors/${id}/approve`, {
+      method: 'POST',
+      token,
+    }),
+
+  rejectDoctor: (token, id, reason) =>
+    request(`/doctors/${id}/reject`, {
+      method: 'POST',
+      token,
+      body: { reason },
+    }),
+
+  listNotifications: (token) =>
+    request('/notifications', {
+      token,
+    }),
+
+  markNotificationRead: (token, id) =>
+    request(`/notifications/${id}/read`, {
+      method: 'POST',
+      token,
+    }),
+
+  markAllNotificationsRead: (token) =>
+    request('/notifications/read-all', {
+      method: 'POST',
+      token,
+    }),
+
+  database: (token) =>
+    request('/database', {
+      token,
+    }),
 }
 
 export default api
