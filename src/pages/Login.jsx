@@ -50,7 +50,7 @@ export default function Login() {
           <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-admin to-admin-dark text-white shadow-glow mb-4 animate-glow-pulse">
             <ShieldCheck className="h-6 w-6" strokeWidth={2} />
           </div>
-          <p className="font-display text-lg font-semibold text-ink leading-none">Zenve</p>
+          <p className="font-display text-lg font-semibold text-ink leading-none">Zenve Doctors</p>
           <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-ink-faint mt-1">Admin CRM</p>
         </motion.div>
 
@@ -73,7 +73,7 @@ export default function Login() {
                 required
                 type="email"
                 className="input"
-                placeholder="admin@zenve.in"
+                placeholder="admin@....in"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 autoComplete="email"
@@ -119,7 +119,7 @@ export default function Login() {
           </form>
 
           <p className="text-xs text-ink-faint mt-6 text-center">
-            Seeded admin: <span className="font-mono">admin@zenve.in</span> / <span className="font-mono">Admin@123</span>
+            Seeded admin: <span className="font-mono">Admin Mail</span> / <span className="font-mono">Admin Password</span>
           </p>
         </motion.div>
 

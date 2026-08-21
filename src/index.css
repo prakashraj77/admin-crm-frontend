@@ -2,6 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --blue-glow: 96, 165, 250;
+  --blue-deep: 37, 99, 235;
+  --blue-sky: 56, 189, 248;
+  --blue-ice: 191, 219, 254;
+}
+
 @layer base {
   html {
     -webkit-font-smoothing: antialiased;
@@ -10,16 +17,32 @@
     @apply bg-paper text-ink font-sans;
     position: relative;
     min-height: 100vh;
-    background: radial-gradient(ellipse 120% 80% at 50% -10%, #131A2C 0%, #0A0E16 55%, #060810 100%);
+    background:
+      radial-gradient(ellipse 90% 60% at 15% -10%, rgba(59,130,246,0.16) 0%, transparent 55%),
+      radial-gradient(ellipse 90% 60% at 85% 0%, rgba(56,189,248,0.12) 0%, transparent 55%),
+      radial-gradient(ellipse 120% 80% at 50% -10%, #0F1F3D 0%, #081428 55%, #04070F 100%);
+    background-attachment: fixed;
   }
   ::selection {
-    @apply bg-admin/30 text-white;
+    @apply text-white;
+    background: rgba(59,130,246,0.35);
   }
   *:focus-visible {
-    outline: 2px solid #A78BFA;
+    outline: 2px solid #60A5FA;
     outline-offset: 2px;
     border-radius: 4px;
   }
+}
+
+/* Fine grain overlay for texture, keeps flat gradients from looking flat */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* Aurora background — fixed, behind everything, ignored by layout */
@@ -35,13 +58,14 @@
   border-radius: 9999px;
   filter: blur(90px);
   opacity: 0.55;
+  will-change: transform;
 }
 .aurora-blob.a1 {
   top: -10%;
   left: -8%;
   width: 46vw;
   height: 46vw;
-  background: radial-gradient(circle, rgba(167,139,250,0.55), transparent 70%);
+  background: radial-gradient(circle, rgba(59,130,246,0.55), transparent 70%);
   animation: aurora1 22s ease-in-out infinite;
 }
 .aurora-blob.a2 {
@@ -49,7 +73,7 @@
   right: -10%;
   width: 50vw;
   height: 50vw;
-  background: radial-gradient(circle, rgba(47,224,184,0.4), transparent 70%);
+  background: radial-gradient(circle, rgba(56,189,248,0.4), transparent 70%);
   animation: aurora2 26s ease-in-out infinite;
 }
 .aurora-blob.a3 {
@@ -57,50 +81,126 @@
   right: 18%;
   width: 30vw;
   height: 30vw;
-  background: radial-gradient(circle, rgba(241,119,168,0.3), transparent 70%);
+  background: radial-gradient(circle, rgba(37,99,235,0.4), transparent 70%);
   animation: aurora3 30s ease-in-out infinite;
 }
 .aurora-grid {
   position: absolute;
   inset: 0;
   opacity: 0.15;
-  background-image: radial-gradient(circle, rgba(255,255,255,0.4) 1px, transparent 1px);
+  background-image: radial-gradient(circle, rgba(147,197,253,0.4) 1px, transparent 1px);
   background-size: 26px 26px;
   mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 90%);
 }
 
 #root {
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 
 @layer components {
   .card {
     @apply bg-surface border border-line rounded-xl2 shadow-card backdrop-blur-xl transition-all duration-300;
+    position: relative;
+    background-image: linear-gradient(160deg, rgba(96,165,250,0.06), transparent 40%);
   }
   .card-hover {
-    @apply hover:border-white/20 hover:shadow-glow hover:-translate-y-0.5;
+    @apply hover:-translate-y-0.5;
   }
+  .card-hover:hover {
+    border-color: rgba(96,165,250,0.35);
+    box-shadow: 0 0 0 1px rgba(96,165,250,0.15), 0 20px 45px -15px rgba(37,99,235,0.45);
+  }
+
+  /* Gradient-border variant for a featured/signature card */
+  .card-glow {
+    position: relative;
+    border-radius: theme('borderRadius.xl2');
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(96,165,250,0.6), rgba(56,189,248,0.15) 40%, rgba(37,99,235,0.5));
+  }
+  .card-glow > * {
+    border-radius: calc(theme('borderRadius.xl2') - 1px);
+    background: #081428;
+  }
+
   .btn-primary {
-    @apply inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-admin to-admin-dark px-4 py-2 text-sm font-semibold text-white shadow-glow transition-all duration-200 hover:brightness-110 hover:-translate-y-px active:translate-y-0 active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none disabled:shadow-none;
+    @apply inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-blue-700 px-4 py-2 text-sm font-semibold text-white transition-all duration-200 hover:brightness-110 hover:-translate-y-px active:translate-y-0 active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none disabled:shadow-none;
+    position: relative;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.25) inset, 0 10px 25px -8px rgba(37,99,235,0.65);
   }
+  .btn-primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: 0 0 0 0 rgba(96,165,250,0.6);
+    transition: box-shadow 0.3s ease;
+    pointer-events: none;
+  }
+  .btn-primary:hover::after {
+    box-shadow: 0 0 0 4px rgba(96,165,250,0.18);
+  }
+
   .btn-secondary {
-    @apply inline-flex items-center gap-2 rounded-xl border border-line bg-surface2 px-4 py-2 text-sm font-semibold text-ink backdrop-blur-md transition-all duration-200 hover:bg-white/10 hover:border-white/25 active:scale-[0.98];
+    @apply inline-flex items-center gap-2 rounded-xl border border-line bg-surface2 px-4 py-2 text-sm font-semibold text-ink backdrop-blur-md transition-all duration-200 active:scale-[0.98];
   }
+  .btn-secondary:hover {
+    background: rgba(96,165,250,0.08);
+    border-color: rgba(147,197,253,0.35);
+    box-shadow: 0 0 20px -6px rgba(59,130,246,0.5);
+  }
+
   .btn-ghost {
-    @apply inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium text-ink-soft transition-colors duration-200 hover:bg-white/10 hover:text-ink;
+    @apply inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium text-ink-soft transition-colors duration-200 hover:bg-blue-400/10 hover:text-ink;
   }
+
   .input {
-    @apply w-full rounded-xl border border-line bg-white/[0.04] px-3 py-2 text-sm text-ink placeholder:text-ink-faint focus:border-admin/60 focus:bg-white/[0.06] focus:shadow-glow outline-none transition-all duration-200;
+    @apply w-full rounded-xl border border-line bg-white/[0.04] px-3 py-2 text-sm text-ink placeholder:text-ink-faint outline-none transition-all duration-200;
   }
+  .input:focus {
+    border-color: rgba(96,165,250,0.6);
+    background: rgba(255,255,255,0.06);
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.18);
+  }
+
   .label {
     @apply block text-xs font-semibold uppercase tracking-wide text-ink-faint mb-1.5;
   }
   .eyebrow {
-    @apply text-xs font-semibold uppercase tracking-[0.14em] text-admin;
+    @apply text-xs font-semibold uppercase tracking-[0.14em];
+    color: #60A5FA;
+    text-shadow: 0 0 12px rgba(96,165,250,0.4);
   }
   .glass-pill {
     @apply rounded-full border border-line bg-white/[0.05] backdrop-blur-md;
+  }
+
+  /* Status/tag chip with a soft blue glow, for badges or "new" markers */
+  .chip-glow {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold;
+    background: rgba(59,130,246,0.12);
+    border: 1px solid rgba(96,165,250,0.3);
+    color: #93C5FD;
+  }
+
+  /* Divider with a center glow instead of a flat line */
+  .divider-glow {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(96,165,250,0.5), transparent);
+  }
+
+  /* Gradient underline link */
+  .link-underline {
+    @apply relative text-ink transition-colors duration-200 hover:text-white;
+    background-image: linear-gradient(90deg, #60A5FA, #38BDF8);
+    background-repeat: no-repeat;
+    background-size: 0% 1.5px;
+    background-position: 0 100%;
+    transition: background-size 0.25s ease, color 0.2s ease;
+  }
+  .link-underline:hover {
+    background-size: 100% 1.5px;
   }
 }
 
@@ -110,11 +210,11 @@
   height: 8px;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255,255,255,0.14);
+  background: rgba(96,165,250,0.25);
   border-radius: 8px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255,255,255,0.22);
+  background: rgba(96,165,250,0.45);
 }
 ::-webkit-scrollbar-track {
   background: transparent;
@@ -149,11 +249,66 @@
 }
 
 .shimmer-text {
-  background: linear-gradient(90deg, currentColor 0%, rgba(255,255,255,0.9) 50%, currentColor 100%);
+  background: linear-gradient(90deg, currentColor 0%, rgba(147,197,253,0.9) 50%, currentColor 100%);
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   animation: shimmer 3s linear infinite;
+}
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Aurora blob drift — previously referenced but undefined; now they actually move */
+@keyframes aurora1 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(4%, 6%) scale(1.08);
+  }
+  66% {
+    transform: translate(-3%, 3%) scale(0.96);
+  }
+}
+@keyframes aurora2 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  40% {
+    transform: translate(-5%, -4%) scale(1.05);
+  }
+  75% {
+    transform: translate(3%, -2%) scale(0.94);
+  }
+}
+@keyframes aurora3 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate(-6%, 5%) scale(1.12);
+    opacity: 0.75;
+  }
+}
+
+/* Slow ambient pulse for glow accents (badges, signature elements) */
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(96,165,250,0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(96,165,250,0);
+  }
+}
+.pulse-glow {
+  animation: pulseGlow 2.4s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

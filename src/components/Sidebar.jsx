@@ -33,7 +33,7 @@ export default function Sidebar() {
           <ShieldCheck className="h-4 w-4" strokeWidth={2} />
         </motion.div>
         <div className="leading-tight">
-          <p className="font-display text-lg font-semibold text-ink">Zenve</p>
+          <p className="font-display text-lg font-semibold text-ink">Zenve Doctors</p>
           <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-faint">Admin CRM</p>
         </div>
       </div>
